@@ -1,11 +1,14 @@
+import Products from "@/components/products";
+import { Suspense } from "react";
 import { Text, View } from "react-native";
 
 export default function Index() {
 	return (
-		<View className="flex-1 items-center justify-center bg-white">
-			<Text className="font-bold text-blue-500 text-xl">
-				Welcome to Nativewind!
-			</Text>
+		<View className="my-12 p-2">
+			<Text className="my-4 font-bold text-3xl">🏡 Product List</Text>
+			<Suspense fallback={<Text>Loading...</Text>}>
+				<Products />
+			</Suspense>
 		</View>
 	);
 }
